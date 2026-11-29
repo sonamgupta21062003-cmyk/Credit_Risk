@@ -16,14 +16,6 @@ An interactive **Credit Risk Prediction System** that estimates the probability 
 
 ---
 
-## 🌐 Live Application
-
-**Live Demo:** Add your Streamlit Community Cloud URL here.
-
-**GitHub Repository:** https://github.com/sonamgupta21062003-cmyk/Credit_Risk
-
----
-
 ## 📌 Table of Contents
 
 1. Project Overview
@@ -201,7 +193,8 @@ Loan grades can provide useful information for evaluating borrower creditworthin
 
 ### 3. Numerical Feature Correlation Analysis
 
-![Credit Risk Correlation Heatmap](screenshots/credit_risk_correlation_heatmap.png)
+<img width="1206" height="851" alt="image" src="https://github.com/user-attachments/assets/d83cb2da-e150-47b3-8b77-f2c24e6b4a72" />
+
 
 **Objective:** Investigate relationships among numerical features and identify variables associated with loan default behaviour.
 
@@ -876,7 +869,14 @@ The Scikit-learn version is pinned to match the version recorded in the saved mo
 - Add model monitoring and data-drift detection.
 - Improve analytics with additional historical trend visualizations.
 
----
+## 🌐 Live Application
+
+**Live Demo:** [(https://creditrisk-xb2rqfnfefrvvgerqqgnfh.streamlit.app/)]
+
+<img width="1912" height="816" alt="image" src="https://github.com/user-attachments/assets/6c962ef7-975f-407b-8ac1-ab0bc995df9e" />
+
+
+**GitHub Repository:** https://github.com/sonamgupta21062003-cmyk/Credit_Risk
 
 ## ⚖️ 19. Disclaimer
 
