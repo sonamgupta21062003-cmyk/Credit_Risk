@@ -152,73 +152,94 @@ The application uses the saved model artifact for inference. It does not retrain
 
 ## 📊 Exploratory Data Analysis (EDA)
 
-EDA was performed to understand applicant characteristics, loan patterns, financial distributions, and relationships between important variables before applying machine learning.
+Exploratory Data Analysis was performed to understand borrower characteristics, identify patterns in loan default behaviour, and examine relationships between financial variables before developing the Credit Risk Classification model.
 
-### 1. Loan Default Distribution
+The analysis focused on target distribution, loan-grade performance, and correlations among numerical features to identify potential risk indicators and support data-driven model development.
 
-![Loan Default Distribution](assets/eda_target_distribution.png)
+### 1. Loan Status Distribution
 
-**What this visualization shows:**  
-The distribution of applicants across the target classes.
+![Loan Status Distribution](screenshots/loan_status_distribution.png)
 
-**Business interpretation:**  
-This analysis helps identify whether the dataset has a class imbalance between default and non-default applicants.
+**Objective:** Analyze the distribution of default and non-default applicants to understand the target variable and identify class imbalance.
 
-**Why it matters:**  
-Class imbalance can affect model performance and should be considered during model evaluation.
+**Key Observations:**
+- The dataset contains a considerably larger number of non-default applicants (`loan_status = 0`) than default applicants (`loan_status = 1`).
+- The target variable exhibits class imbalance, indicating that the two classes are not equally represented.
+- This imbalance is important when evaluating classification performance, as accuracy alone may not adequately reflect the model's ability to identify high-risk applicants.
 
-### 2. Loan Amount Distribution
+**Business Insights:**
 
-![Loan Amount Distribution](assets/eda_loan_amount.png)
+In credit risk assessment, incorrectly classifying a potential defaulter as a low-risk applicant can expose financial institutions to credit losses. Therefore, understanding the target distribution is essential when selecting evaluation metrics and assessing the model's ability to detect risky borrowers.
 
-**What this visualization shows:**  
-The distribution of loan amounts requested by applicants.
+**Analytical Impact:** This analysis motivated the use of precision, recall, F1-score, and ROC-AUC alongside accuracy during model evaluation.
 
-**Business interpretation:**  
-This helps understand the range and concentration of loan requests.
+---
 
-**Why it matters:**  
-Loan amount is an important financial variable when evaluating applicant risk.
+### 2. Loan Grade vs. Default Status
 
-### 3. Applicant Income Distribution
+![Loan Grade vs Default Status](screenshots/loan_grade_vs_default.png)
 
-![Applicant Income Distribution](assets/eda_income_distribution.png)
+**Objective:** Examine how loan grades (A–G) are distributed across default and non-default applicants.
 
-**What this visualization shows:**  
-The distribution of applicant income.
+**Key Observations:**
+- Loan grades A, B, and C contain substantially more non-default applicants than default applicants.
+- Grade D shows a higher count of default applicants than non-default applicants in the observed distribution.
+- Grades E, F, and G have fewer observations, but their default distributions provide additional information about borrower risk.
+- The distribution indicates that default behaviour varies across loan-grade categories.
 
-**Business interpretation:**  
-This helps understand income variation across applicants and identify unusually high or low values.
+**Business Insights:**
 
-**Why it matters:**  
-Income is relevant when assessing an applicant's capacity to repay a loan.
+Loan grades can provide useful information for evaluating borrower creditworthiness. Understanding how default cases are distributed across grades can help lenders identify categories that may require additional verification, closer monitoring, or more careful lending decisions.
 
-### 4. Loan Grade Analysis
+**Analytical Impact:** Loan grade was retained as a categorical predictor during model development and encoded through the preprocessing pipeline.
 
-![Loan Grade Analysis](assets/eda_loan_grade.png)
+*Note: This visualization compares applicant counts, not default percentages. A separate default-rate analysis by loan grade would be needed to make a fair comparison of risk across categories.*
 
-**What this visualization shows:**  
-The distribution of applicants across different loan grades.
+---
 
-**Business interpretation:**  
-This provides an overview of the credit-grade composition of the dataset.
+### 3. Numerical Feature Correlation Analysis
 
-**Why it matters:**  
-Loan grade can help the model identify patterns associated with different levels of credit risk.
+![Credit Risk Correlation Heatmap](screenshots/credit_risk_correlation_heatmap.png)
 
-### 5. Correlation Analysis
+**Objective:** Investigate relationships among numerical features and identify variables associated with loan default behaviour.
 
-![Correlation Heatmap](assets/eda_correlation_heatmap.png)
+**Key Observations:**
 
-**What this visualization shows:**  
-The correlation between numerical variables.
+| Feature Relationship | Correlation | Interpretation |
+|---|---:|---|
+| Age vs. Credit History Length | 0.86 | Strong positive relationship |
+| Loan Amount vs. LoanBurden | 0.58 | Moderate positive relationship |
+| Loan Amount vs. Loan Percent Income | 0.57 | Moderate positive relationship |
+| Interest Rate vs. Loan Status | 0.32 | Positive relationship |
+| Loan Percent Income vs. Loan Status | 0.38 | Positive relationship |
+| LoanBurden vs. Loan Status | 0.39 | Positive relationship |
+| Person Income vs. Loan Status | -0.15 | Weak negative relationship |
 
-**Business interpretation:**  
-This helps identify linear relationships between financial and applicant-related variables.
+**Business Insights:**
 
-**Why it matters:**  
-Correlation analysis supports feature understanding and helps identify potentially related predictors.
+- **Credit History:** Age and credit history length show a strong positive relationship, suggesting that older applicants tend to have longer credit histories.
+- **Loan Exposure:** Loan amount is positively associated with loan burden, highlighting the importance of assessing borrowing relative to income.
+- **Interest Rate:** A positive correlation with loan status indicates an association between higher interest rates and default cases in this dataset.
+- **Repayment Capacity:** Loan burden and loan percentage of income show positive associations with default status, making them relevant variables for further risk analysis.
+- **Income:** The weak negative relationship suggests that higher income is associated with a slightly lower incidence of the positive target class.
 
+**Analytical Impact:** Correlation analysis helped assess numerical feature relationships and provided insights for feature engineering and model development.
+
+*Note: Correlation measures linear association and does not establish causation. LoanBurden and loan_percent_income are effectively equivalent ratio features in this project, so their redundancy should be considered during feature selection.*
+
+---
+
+### Overall EDA Findings
+
+The EDA established several important observations relevant to credit risk assessment:
+
+1. The target variable is imbalanced, making class-sensitive evaluation important.
+2. Default distributions differ across loan-grade categories.
+3. Loan burden, loan-to-income ratio, and interest rate show positive associations with the target variable.
+4. Age and credit history length are strongly correlated.
+5. Highly correlated engineered features require consideration during model optimization.
+
+**Conclusion:** The EDA provided a foundation for feature engineering, preprocessing, and supervised classification. These findings informed the subsequent development of an end-to-end XGBoost-based Credit Risk Classification pipeline.
 ## 📝 5. Application Features
 
 ### A. Applicant Information
