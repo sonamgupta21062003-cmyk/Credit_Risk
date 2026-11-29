@@ -178,7 +178,8 @@ In credit risk assessment, incorrectly classifying a potential defaulter as a lo
 
 ### 2. Loan Grade vs. Default Status
 
-![Loan Grade vs Default Status](screenshots/loan_grade_vs_default.png)
+<img width="791" height="568" alt="image" src="https://github.com/user-attachments/assets/32f7680c-484a-440a-b7de-17705f0bfde3" />
+
 
 **Objective:** Examine how loan grades (A–G) are distributed across default and non-default applicants.
 
