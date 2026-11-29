@@ -158,7 +158,8 @@ The analysis focused on target distribution, loan-grade performance, and correla
 
 ### 1. Loan Status Distribution
 
-![Loan Status Distribution](screenshots/loan_status_distribution.png)
+<img width="817" height="558" alt="image" src="https://github.com/user-attachments/assets/23dd635e-1d63-427f-8aed-87937d71ce1e" />
+
 
 **Objective:** Analyze the distribution of default and non-default applicants to understand the target variable and identify class imbalance.
 
